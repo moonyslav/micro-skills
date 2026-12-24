@@ -1,0 +1,14 @@
+{
+  "name": "GeoMeta Lab — GeoGuessr tréner",
+  "short_name": "GeoMeta Lab",
+  "description": "Nauč sa rozoznávať krajiny z dopravných stĺpikov, ŠPZ, značiek a jazykov.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b151a",
+  "theme_color": "#0b151a",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

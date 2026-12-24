@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0e12" />
+  <meta name="description" content="Nauč sa čítať HEX kódy farieb z oka za pár dní." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>HEX Eye — Čítanie farieb z oka</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true"><span>#</span></div>
+        <div>
+          <h1>HEX Eye</h1>
+          <p class="subtitle">Čítanie farieb z oka</p>
+        </div>
+      </div>
+      <div class="stats-pill" title="Séria a presnosť">
+        <span class="stat-item"><strong id="stat-streak">0</strong> 🔥</span>
+        <span class="stat-sep"></span>
+        <span class="stat-item"><strong id="stat-acc">0%</strong> 🎯</span>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Režimy aplikácie">
+      <button class="tab active" data-tab="learn" role="tab" aria-selected="true">Kurz</button>
+      <button class="tab" data-tab="hex-to-color" role="tab" aria-selected="false">Kód → Farba</button>
+      <button class="tab" data-tab="color-to-hex" role="tab" aria-selected="false">Farba → Kód</button>
+      <button class="tab" data-tab="blind-mix" role="tab" aria-selected="false">Namiešaj</button>
+    </nav>
+
+    <main class="content">
+      <!-- TAB 1: LEARN -->
+      <section id="tab-learn" class="panel active">
+        <div class="card">
+          <h2>Interaktívne laboratórium HEX</h2>
+          <p class="muted">Posúvaj kanály a sleduj, ako 3 páry číslic (<strong>RR</strong> <strong>GG</strong> <strong>BB</strong>) tvoria akúkoľvek farbu.</p>
+
+          <div class="lab-preview" id="lab-preview">
+            <div class="lab-hex-display">
+              <span class="hex-hash">#</span><span class="ch-r" id="lab-hex-r">2A</span><span class="ch-g" id="lab-hex-g">9D</span><span class="ch-b" id="lab-hex-b">8F</span>
+            </div>
+            <div class="lab-meta" id="lab-meta">R 16% · G 62% · B 56%</div>
+          </div>
+
+          <div class="sliders">
+            <label class="slider-row">
+              <span class="ch-badge r">R <code id="lab-val-r">2A</code></span>
+              <input type="range" id="slider-r" min="0" max="255" value="42" />
+              <span class="pct" id="lab-pct-r">16%</span>
+            </label>
+            <label class="slider-row">
+              <span class="ch-badge g">G <code id="lab-val-g">9D</code></span>
+              <input type="range" id="slider-g" min="0" max="255" value="157" />
+              <span class="pct" id="lab-pct-g">62%</span>
+            </label>
+            <label class="slider-row">
+              <span class="ch-badge b">B <code id="lab-val-b">8F</code></span>
+              <input type="range" id="slider-b" min="0" max="255" value="143" />
+              <span class="pct" id="lab-pct-b">56%</span>
+            </label>
+          </div>
+
+          <div class="preset-row" id="lab-presets"></div>
+        </div>
+
+        <div class="card">
+          <h2>4 pravidlá, ako prečítať HEX za 3 sekundy</h2>
+          <ol class="rules-list">
+            <li>
+              <strong>Rozdeľ kód na tri páry:</strong> <code>#RR GG BB</code> = Červená, Zelená, Modrá.
+              Pre rýchly odhad sa pozeraj hlavne na <strong>prvú číslicu</strong> každého páru (druhá len jemne dolaďuje).
+            </li>
+            <li>
+              <strong>Zapamätaj si 5 kotiev stupnice 0–F:</strong>
+              <div class="scale-bar">
+                <span><code>0</code> 0%</span>
+                <span><code>4</code> 25%</span>
+                <span><code>8</code> 50%</span>
+                <span><code>C</code> 75%</span>
+                <span><code>F</code> 100%</span>
+              </div>
+            </li>
+            <li>
+              <strong>Urči odtieň podľa najsilnejších kanálov:</strong>
+              <div class="mix-grid">
+                <div class="mix-chip"><span class="dot" style="background:#ff0000"></span>Len R = Červená</div>
+                <div class="mix-chip"><span class="dot" style="background:#00ff00"></span>Len G = Zelená</div>
+                <div class="mix-chip"><span class="dot" style="background:#0000ff"></span>Len B = Modrá</div>
+                <div class="mix-chip"><span class="dot" style="background:#ffff00"></span>R + G = Žltá</div>
+                <div class="mix-chip"><span class="dot" style="background:#ff8000"></span>Veľa R + pol G = Oranžová</div>
+                <div class="mix-chip"><span class="dot" style="background:#00ffff"></span>G + B = Tyrkysová</div>
+                <div class="mix-chip"><span class="dot" style="background:#ff00ff"></span>R + B = Purpurová</div>
+                <div class="mix-chip"><span class="dot" style="background:#888888"></span>R ≈ G ≈ B = Sivá</div>
+              </div>
+            </li>
+            <li>
+              <strong>Jas a sýtosť:</strong> Ak sú všetky hodnoty nízke (<code>0–5</code>), farba je <strong>tmavá</strong>. Ak sú všetky vysoké (<code>B–F</code>), je <strong>pastelová / svetlá</strong>. Čím väčší rozdiel medzi najvyšším a najnižším kanálom, tým je farba <strong>sýtejšia</strong>.
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- TAB 2: HEX TO COLOR -->
+      <section id="tab-hex-to-color" class="panel">
+        <div class="toolbar">
+          <div class="segmented" data-diff-group="h2c">
+            <button class="seg active" data-diff="easy">Ľahká</button>
+            <button class="seg" data-diff="medium">Stredná</button>
+            <button class="seg" data-diff="hard">Ťažká</button>
+          </div>
+          <label class="toggle-hint">
+            <input type="checkbox" id="h2c-colorize" checked />
+            <span>Farebné páry</span>
+          </label>
+        </div>
+
+        <div class="card prompt-card">
+          <div class="prompt-label">Vyber farbu pre tento HEX kód</div>
+          <div class="big-hex" id="h2c-prompt">#FF8800</div>
+          <div class="swatch-grid" id="h2c-options"></div>
+          <div class="feedback" id="h2c-feedback"></div>
+          <button class="btn primary next-btn hidden" id="h2c-next">Ďalšia farba →</button>
+        </div>
+      </section>
+
+      <!-- TAB 3: COLOR TO HEX -->
+      <section id="tab-color-to-hex" class="panel">
+        <div class="toolbar">
+          <div class="segmented" data-diff-group="c2h">
+            <button class="seg active" data-diff="easy">Ľahká</button>
+            <button class="seg" data-diff="medium">Stredná</button>
+            <button class="seg" data-diff="hard">Ťažká</button>
+          </div>
+          <span class="badge-best">Najlepšia séria: <strong id="stat-best">0</strong></span>
+        </div>
+
+        <div class="card prompt-card">
+          <div class="prompt-label">Ktorý HEX kód patrí tejto farbe?</div>
+          <div class="target-swatch" id="c2h-swatch"></div>
+          <div class="code-grid" id="c2h-options"></div>
+          <div class="feedback" id="c2h-feedback"></div>
+          <button class="btn primary next-btn hidden" id="c2h-next">Ďalšia farba →</button>
+        </div>
+      </section>
+
+      <!-- TAB 4: BLIND MIX -->
+      <section id="tab-blind-mix" class="panel">
+        <div class="card prompt-card">
+          <div class="prompt-label">Namiešaj HEX naslepo (bez živého náhľadu)</div>
+          <div class="compare-box" id="mix-compare">
+            <div class="compare-half" id="mix-target">
+              <span class="compare-tag">Cieľová farba</span>
+            </div>
+            <div class="compare-half hidden" id="mix-guess">
+              <span class="compare-tag">Tvoj odhad</span>
+            </div>
+          </div>
+
+          <div class="blind-input-wrap">
+            <span class="hex-prefix">#</span>
+            <input type="text" id="mix-text" maxlength="6" value="808080" autocomplete="off" spellcheck="false" aria-label="HEX kód" />
+          </div>
+
+          <div class="sliders blind-sliders">
+            <label class="slider-row">
+              <span class="ch-badge r">R <code id="mix-val-r">80</code></span>
+              <input type="range" id="mix-r" min="0" max="255" step="1" value="128" />
+            </label>
+            <label class="slider-row">
+              <span class="ch-badge g">G <code id="mix-val-g">80</code></span>
+              <input type="range" id="mix-g" min="0" max="255" step="1" value="128" />
+            </label>
+            <label class="slider-row">
+              <span class="ch-badge b">B <code id="mix-val-b">80</code></span>
+              <input type="range" id="mix-b" min="0" max="255" step="1" value="128" />
+            </label>
+          </div>
+
+          <div class="action-row">
+            <button class="btn primary" id="mix-submit">Skontrolovať odhad</button>
+            <button class="btn secondary hidden" id="mix-next">Nová farba →</button>
+          </div>
+
+          <div class="feedback" id="mix-feedback"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Odohraté kolá: <strong id="stat-total">0</strong></span>
+      <button class="link-btn" id="reset-stats">Vynulovať štatistiky</button>
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

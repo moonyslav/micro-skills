@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b151a" />
+  <meta name="description" content="Tréning GeoGuessr meta stôp: stĺpiky, ŠPZ, dopravné značky, stĺpy a jazyky." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>GeoMeta Lab — GeoGuessr tréner</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">⌖</div>
+        <div>
+          <h1>GeoMeta Lab</h1>
+          <p class="subtitle">Urči krajinu z detailov</p>
+        </div>
+      </div>
+      <div class="stats-pill">
+        <span><strong id="stat-streak">0</strong> 🔥</span>
+        <span class="sep"></span>
+        <span>Ovládam: <strong id="stat-mastered">0</strong>/<span id="stat-count">34</span></span>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="atlas" role="tab" aria-selected="true">Atlas stôp</button>
+      <button class="tab" data-tab="quiz" role="tab" aria-selected="false">Kvíz</button>
+      <button class="tab" data-tab="detective" role="tab" aria-selected="false">Detektív</button>
+    </nav>
+
+    <main class="content">
+      <!-- TAB 1: ATLAS -->
+      <section id="tab-atlas" class="panel active">
+        <div class="chip-row" id="atlas-filters"></div>
+        <div class="atlas-grid" id="atlas-grid"></div>
+      </section>
+
+      <!-- TAB 2: QUIZ -->
+      <section id="tab-quiz" class="panel">
+        <div class="chip-row" id="quiz-filters"></div>
+        <div class="card quiz-card">
+          <div class="cat-badge" id="quiz-cat">Stĺpik (Bollard)</div>
+          <div class="quiz-stage" id="quiz-svg"></div>
+          <div class="quiz-question" id="quiz-q">Ktorá krajina používa túto stopu?</div>
+          <div class="options-grid" id="quiz-options"></div>
+          <div class="feedback" id="quiz-feedback"></div>
+          <button class="btn primary hidden" id="quiz-next">Ďalšia stopa →</button>
+        </div>
+      </section>
+
+      <!-- TAB 3: DETECTIVE -->
+      <section id="tab-detective" class="panel">
+        <div class="card quiz-card">
+          <div class="cat-badge amber">Kombo výzva — 3 stopy z jedného miesta</div>
+          <p class="muted" style="text-align:center">Spoj si všetky 3 detaily z ulice a uhádni krajinu ako v reálnom GeoGuessri.</p>
+          <div class="detective-clues" id="det-clues"></div>
+          <div class="options-grid" id="det-options"></div>
+          <div class="feedback" id="det-feedback"></div>
+          <button class="btn primary hidden" id="det-next">Ďalšia lokácia →</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Presnosť kvízu: <strong id="stat-acc">0%</strong></span>
+      <button class="link-btn" id="reset-stats">Vynulovať pokrok</button>
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

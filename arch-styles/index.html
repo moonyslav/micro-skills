@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#141311" />
+  <meta name="description" content="Nauč sa rozoznávať 10 architektonických štýlov na prvý pohľad." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>ArchEye — Architektonické štýly</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">🏛</div>
+        <div>
+          <h1>ArchEye</h1>
+          <p class="subtitle">Architektonické štýly z pohľadu</p>
+        </div>
+      </div>
+      <div class="stats-pill">
+        <span><strong id="stat-streak">0</strong> 🔥</span>
+        <span class="sep"></span>
+        <span>Ovládam: <strong id="stat-mastered">0</strong>/10</span>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="timeline" role="tab" aria-selected="true">Časová os</button>
+      <button class="tab" data-tab="compare" role="tab" aria-selected="false">Súboj detailov</button>
+      <button class="tab" data-tab="quiz" role="tab" aria-selected="false">Kvíz</button>
+    </nav>
+
+    <main class="content">
+      <!-- TAB 1: TIMELINE -->
+      <section id="tab-timeline" class="panel active">
+        <div class="intro-note">
+          10 hlavných štýlov zoradených v čase. Pri každom si stačí zapamätať <strong>3-sekundový test</strong> — 3 vizuálne znaky na fasáde.
+        </div>
+        <div class="timeline-list" id="timeline-list"></div>
+      </section>
+
+      <!-- TAB 2: COMPARE -->
+      <section id="tab-compare" class="panel">
+        <div class="intro-note">
+          Najčastejšie mýlené dvojice vedľa seba. Porovnaj siluety, oblúky a ornamenty pod lupou.
+        </div>
+        <div class="compare-list" id="compare-list"></div>
+      </section>
+
+      <!-- TAB 3: QUIZ -->
+      <section id="tab-quiz" class="panel">
+        <div class="chip-row" id="quiz-modes">
+          <button class="chip active" data-mode="mix">Mix všetkého</button>
+          <button class="chip" data-mode="facade">Spoznaj fasádu</button>
+          <button class="chip" data-mode="clue">Podľa znaku</button>
+          <button class="chip" data-mode="chrono">Čo bolo skôr?</button>
+        </div>
+
+        <div class="card quiz-card">
+          <div class="mode-badge" id="q-badge">Spoznaj fasádu</div>
+          <div class="quiz-stage" id="q-stage"></div>
+          <div class="quiz-prompt" id="q-prompt">Aký architektonický štýl vidíš na nákrese?</div>
+          <div class="options-grid" id="q-options"></div>
+          <div class="feedback" id="q-feedback"></div>
+          <button class="btn primary hidden" id="q-next">Ďalšia otázka →</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Presnosť kvízu: <strong id="stat-acc">0%</strong></span>
+      <button class="link-btn" id="reset-stats">Vynulovať pokrok</button>
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

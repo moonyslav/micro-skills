@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1221" />
+  <meta name="description" content="8 mentálnych matematických trikov z hlavy za pár dní." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Védska Matematika — Mentálne triky</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">×11</div>
+        <div>
+          <h1>Védska Matematika</h1>
+          <p class="subtitle">Mentálne cheat codes</p>
+        </div>
+      </div>
+      <div class="stats-pill">
+        <span><strong id="stat-streak">0</strong> 🔥</span>
+        <span class="sep"></span>
+        <span>Rekord 60s: <strong id="stat-best60">0</strong></span>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="tricks" role="tab" aria-selected="true">8 Trikov</button>
+      <button class="tab" data-tab="practice" role="tab" aria-selected="false">Tréning</button>
+      <button class="tab" data-tab="arena" role="tab" aria-selected="false">60s Aréna</button>
+    </nav>
+
+    <main class="content">
+      <!-- TAB 1: TRICKS -->
+      <section id="tab-tricks" class="panel active">
+        <div class="intro-banner">
+          Vyber si trik, pozri si 3-sekundový postup a klikni na <strong>Trénovať</strong>. Po pár opakovaniach pôjde z hlavy automaticky.
+        </div>
+        <div id="tricks-list" class="tricks-list"></div>
+      </section>
+
+      <!-- TAB 2: PRACTICE -->
+      <section id="tab-practice" class="panel">
+        <div class="filter-bar">
+          <label for="trick-select" class="filter-label">Trik:</label>
+          <select id="trick-select" class="select-input"></select>
+          <button class="btn-chip" id="btn-hint">💡 Postup</button>
+        </div>
+
+        <div class="card drill-card">
+          <div class="trick-tag" id="prac-tag">Násobenie × 11</div>
+          <div class="equation" id="prac-eq">67 × 11</div>
+          <div class="answer-display" id="prac-input" tabindex="0" aria-label="Tvoja odpoveď">
+            <span class="placeholder">?</span>
+          </div>
+
+          <div id="prac-hint-box" class="steps-box hidden"></div>
+          <div id="prac-feedback" class="feedback"></div>
+
+          <div class="keypad" id="prac-keypad">
+            <button class="key" data-k="7">7</button>
+            <button class="key" data-k="8">8</button>
+            <button class="key" data-k="9">9</button>
+            <button class="key" data-k="4">4</button>
+            <button class="key" data-k="5">5</button>
+            <button class="key" data-k="6">6</button>
+            <button class="key" data-k="1">1</button>
+            <button class="key" data-k="2">2</button>
+            <button class="key" data-k="3">3</button>
+            <button class="key fn" data-k="clear">C</button>
+            <button class="key" data-k="0">0</button>
+            <button class="key fn" data-k="back">⌫</button>
+            <button class="key enter" data-k="enter">Potvrdiť ↵</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: 60s ARENA -->
+      <section id="tab-arena" class="panel">
+        <div id="arena-idle" class="card arena-intro">
+          <h2>60-sekundová Blesková Aréna</h2>
+          <p class="muted">Vyrieš čo najviac príkladov z hlavy za 1 minútu. Na PC môžeš písať priamo na klávesnici a stláčať Enter.</p>
+          <div class="arena-records">
+            <div class="rec-box">
+              <span class="rec-label">Najlepšie skóre</span>
+              <strong id="arena-rec-score">0</strong>
+            </div>
+            <div class="rec-box">
+              <span class="rec-label">Najlepšia séria</span>
+              <strong id="arena-rec-streak">0</strong>
+            </div>
+            <div class="rec-box">
+              <span class="rec-label">Celkovo vyriešené</span>
+              <strong id="arena-rec-total">0</strong>
+            </div>
+          </div>
+          <button class="btn primary big-btn" id="arena-start">Spustiť 60s výzvu ▶</button>
+        </div>
+
+        <div id="arena-running" class="card drill-card hidden">
+          <div class="arena-hud">
+            <span>Skóre: <strong id="arena-score">0</strong></span>
+            <span class="timer-pill" id="arena-timer">60s</span>
+            <span>Séria: <strong id="arena-streak">0</strong> 🔥</span>
+          </div>
+          <div class="timer-bar"><div class="timer-fill" id="arena-bar"></div></div>
+
+          <div class="trick-tag" id="arena-tag">Mix</div>
+          <div class="equation" id="arena-eq">85²</div>
+          <div class="answer-display" id="arena-input"><span class="placeholder">?</span></div>
+          <div id="arena-feedback" class="feedback compact"></div>
+
+          <div class="keypad" id="arena-keypad">
+            <button class="key" data-k="7">7</button>
+            <button class="key" data-k="8">8</button>
+            <button class="key" data-k="9">9</button>
+            <button class="key" data-k="4">4</button>
+            <button class="key" data-k="5">5</button>
+            <button class="key" data-k="6">6</button>
+            <button class="key" data-k="1">1</button>
+            <button class="key" data-k="2">2</button>
+            <button class="key" data-k="3">3</button>
+            <button class="key fn" data-k="skip">Preskočiť</button>
+            <button class="key" data-k="0">0</button>
+            <button class="key fn" data-k="back">⌫</button>
+            <button class="key enter" data-k="enter">Potvrdiť ↵</button>
+          </div>
+        </div>
+
+        <div id="arena-summary" class="card arena-intro hidden">
+          <h2>Čas vypršal!</h2>
+          <div class="final-score" id="summary-score">0</div>
+          <p class="muted" id="summary-detail"></p>
+          <button class="btn primary big-btn" id="arena-again">Skúsiť znova ↻</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Celkovo správne: <strong id="stat-solved">0</strong></span>
+      <button class="link-btn" id="reset-stats">Vynulovať pokrok</button>
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
